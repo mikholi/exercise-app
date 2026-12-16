@@ -1,26 +1,34 @@
-
-import React, {useEffect} from "react";
-import { View, Text,Image, StyleSheet } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Text, Button } from "react-native";
 import styles from '../styles/InputNewExerciseStyles';
-import { useFonts } from "expo-font";
-import running from '../../assets/running.png';
-import swimming from '../../assets/swimming.png';
-import bicycle from '../../assets/bicycle.png';
 import { useNavigation } from "@react-navigation/native";
+import CalendarModal from "../components/CalendarModal";
+import CustomButton from "../components/Button";
 
-export default function InputNewExercise () {
+
+
+export default function InputNewExercise() {
     const navigation = useNavigation();
+    const [modalVisible, setModalVisible] = useState(false);
 
     useEffect(() => {
-        navigation.setOptions({
-             title: 'New Exercise',
-             headerBackTitle: 'Go Back'
-         });
+        navigation.setOptions({ 
+            title: 'New Exercise',
+            headerBackTitle: 'Go Back'
+        });
     }, [navigation]);
-    return(
+
+    return (
         <View style={styles.container}>
-        <Text style={styles.header}>Choose one sport to store new exercise.</Text>
-        
-    </View>
-    )
+            <Text style={styles.header}>Press button to store new exercise</Text>
+            <CustomButton 
+                title="ADD NEW" 
+                onPress={() => setModalVisible(true)} 
+            />
+            <CalendarModal 
+                visible={modalVisible} 
+                onClose={() => setModalVisible(false)} 
+            />
+        </View>
+    );
 }

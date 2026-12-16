@@ -1,4 +1,3 @@
-import { icons } from "antd/es/image/PreviewGroup";
 import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
@@ -6,14 +5,18 @@ export default StyleSheet.create({
         flex: 1, 
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#fff", 
-        
-      },
-
-      header: {
-        fontFamily: 'RobotoMedium',
-      },
-
-      
-
-    })
+        backgroundColor: "#B3E5FC",
+        padding: 16,
+    },
+    header: {
+        fontFamily: 'PoppinsMedium',
+        fontSize: 20,
+        marginBottom: 20,
+        marginTop: 20,
+    },
+    inputButtonContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
+    }
+});

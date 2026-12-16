@@ -5,13 +5,13 @@ export default StyleSheet.create({
         flex: 1, 
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#fff", 
+        backgroundColor: "#B3E5FC", 
         
       },
 
     heading: {
       padding: 20,
-      fontFamily: 'RobotoMedium',
+      fontFamily: 'PoppinsMedium',
       fontSize: 35,
     },
     text: {
@@ -24,8 +24,13 @@ export default StyleSheet.create({
         aspectRatio: 1, 
       },
 
-      
-    
+      inputButtonContainer: {
+        position: 'absolute',
+        bottom: 60,
+        left: 20,
+        right: 20,
+        alignItems: 'center',
+    },
     
     
 

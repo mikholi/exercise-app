@@ -1,9 +1,10 @@
 import React, { useContext, useState } from 'react';
-import { View, Text } from 'react-native';
-import styles from '../styles/ExercisesScreenStyles';
+import { View, ImageBackground,Text, } from 'react-native';
 import { ExerciseContext } from '../components/ExerciseContext';
 import ExercisesModal from '../components/ExercisesModal';
 import CustomButton from '../components/Button';
+import styles from '../styles/ExercisesScreenStyles';
+import background from '../../assets/background.jpg';
 
 const ExerciseScreen = () => {
     const { exercises } = useContext(ExerciseContext);
@@ -11,20 +12,21 @@ const ExerciseScreen = () => {
 
     return (
         <View style={styles.container}>
-            <View style={styles.inputButtonContainer}>
-                <CustomButton
-                    title="Show Exercises" onPress={() => setModalVisible(true)} />
-            </View>
-            <ExercisesModal
-                visible={modalVisible}
-                onClose={() => setModalVisible(false)}
-                exercises={exercises}
-            />
-            <Text>SUMMARY OF ALL EXERCISES</Text>
-            <Text>Sum of all distances</Text> {/* Tämä pitää tehdä */}
-            <Text>Sum of distances per sport</Text> {/* Tämä pitää tehdä */}
+            <ImageBackground source={background} style={styles.backgroundImage}></ImageBackground>
+            <View style={styles.inputButtonContainer}></View>
+            <CustomButton
+                title="WORKOUTS" onPress={() => setModalVisible(true)} />
+                <ExercisesModal
+                    visible={modalVisible}
+                    onClose={() => setModalVisible(false)}
+                    exercises={exercises}
+                />
+                <Text style={styles.textContainer}>Press the button to see all your stored exercises.</Text>
+                <Text style={styles.textContainer}>In Profile can see all sum of all your workouts.</Text>
         </View>
-    );
-};
+    )
+}
+
+
 
 export default ExerciseScreen;
